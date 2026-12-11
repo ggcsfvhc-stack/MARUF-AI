@@ -9,6 +9,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,7 +18,7 @@ jobs:
         run: |
           mkdir extracted
           unzip -q MARUF-AI-Android-Project.zip -d extracted
-          cp -R extracted/. .
+          rsync -a --exclude='.github/' extracted/ ./
           rm MARUF-AI-Android-Project.zip
 
       - name: Commit extracted files
